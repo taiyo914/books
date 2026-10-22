@@ -1,0 +1,9 @@
+{
+  "id": "book-log-note",
+  "name": "Book Log Note",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "books/<本>/ の中でショートカットを押すと、logs/ に次の番号のノートを作る",
+  "author": "taiyo",
+  "isDesktopOnly": false
+}

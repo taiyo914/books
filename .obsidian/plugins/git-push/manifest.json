@@ -1,0 +1,9 @@
+{
+  "id": "git-push",
+  "name": "Git Push",
+  "version": "1.0.0",
+  "minAppVersion": "0.15.0",
+  "description": "コマンドパレットから git add → commit → push を実行する",
+  "author": "taiyo",
+  "isDesktopOnly": true
+}

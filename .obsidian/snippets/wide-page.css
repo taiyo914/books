@@ -1,0 +1,14 @@
+/* ノートの左右の余白を小さくする
+   - --file-line-width: 「読みやすい行の長さ」がオンのときの本文の最大幅（既定 700px）
+   - --file-margins-x:  本文領域の左右パディング（既定 32px）
+   サイドバーやホバーポップアップは余白の設計が別なので、.mod-root に限定する */
+
+.mod-root .markdown-preview-view,
+.mod-root .markdown-source-view.mod-cm6 .cm-scroller {
+  --file-line-width: 2000px;
+  --file-margins-x: var(--size-4-8);
+
+  /* body の --file-margins は body 上で値が確定してから継承される。
+     --file-margins-x の変更を反映させるため、ここで宣言し直す */
+  --file-margins: var(--file-margins-y) var(--file-margins-x);
+}

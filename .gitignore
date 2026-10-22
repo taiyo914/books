@@ -1,0 +1,5 @@
+*.pdf
+.DS_Store
+.trash/
+.obsidian/workspace.json
+.obsidian/graph.json
