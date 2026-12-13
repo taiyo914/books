@@ -4,7 +4,7 @@ resume_cmd:
 session_cwd:
   - ~/vault
 ---
-
+jk
 [[2-3_YAGNI_note]]
 
 > [!memo]
