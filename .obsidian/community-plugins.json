@@ -22,5 +22,8 @@
   "git-push",
   "question-callout",
   "callout-live-edit",
-  "book-log-note"
+  "book-log-note",
+  "split-empty-pane",
+  "empty-tab-actions",
+  "close-tab-or-window"
 ]
