@@ -2,6 +2,7 @@ const obsidian = require("obsidian");
 
 const NON_BOOK_DIRS = new Set(["assets"]);
 const LOGS_DIR = "logs";
+const TOC_FILE = "目次.md";
 // 「3-5_〇〇」のような「章-節_タイトル」の形のファイル名
 const NUMBERED_RE = /^(\d+)-(\d+)_/;
 // ファイル名やリンクに使えない文字
@@ -35,6 +36,14 @@ function nextPrefix(basenames) {
   }
   if (last === null) return "1-1_";
   return `${last.chapter}-${last.section + 1}_`;
+}
+
+// 目次の末尾にノートへのリンクを1行足す。同じリンクがすでにあれば何も足さない
+function appendTocLink(tocContent, noteName) {
+  const link = `[[${noteName}]]`;
+  if (tocContent.includes(link)) return tocContent;
+  const separator = tocContent === "" || tocContent.endsWith("\n") ? "" : "\n";
+  return `${tocContent}${separator}${link}\n`;
 }
 
 class NoteNameModal extends obsidian.Modal {
@@ -96,11 +105,11 @@ class BookLogNotePlugin extends obsidian.Plugin {
         : [];
 
     new NoteNameModal(this.app, nextPrefix(basenames), (name) =>
-      this.createNote(logsDir, name, activeFile)
+      this.createNote(bookDir, logsDir, name, activeFile)
     ).open();
   }
 
-  async createNote(logsDir, name, activeFile) {
+  async createNote(bookDir, logsDir, name, activeFile) {
     if (name === "") return;
     if (INVALID_CHARS_RE.test(name)) {
       new obsidian.Notice(`ファイル名に使えない文字が入っています: ${name}`);
@@ -121,6 +130,21 @@ class BookLogNotePlugin extends obsidian.Plugin {
       await this.leafForNewNote(activeFile).openFile(note);
     } catch (error) {
       new obsidian.Notice(`ノートを作れませんでした: ${error.message}`);
+      return;
+    }
+
+    await this.addLinkToToc(bookDir, name);
+  }
+
+  // 目次.md がない本では何もしない
+  async addLinkToToc(bookDir, noteName) {
+    const tocFile = this.app.vault.getAbstractFileByPath(`${bookDir}/${TOC_FILE}`);
+    if (!(tocFile instanceof obsidian.TFile)) return;
+
+    try {
+      await this.app.vault.process(tocFile, (content) => appendTocLink(content, noteName));
+    } catch (error) {
+      new obsidian.Notice(`${TOC_FILE} にリンクを追加できませんでした: ${error.message}`);
     }
   }
 
@@ -135,3 +159,4 @@ class BookLogNotePlugin extends obsidian.Plugin {
 module.exports = BookLogNotePlugin;
 module.exports.findBookDir = findBookDir;
 module.exports.nextPrefix = nextPrefix;
+module.exports.appendTocLink = appendTocLink;
