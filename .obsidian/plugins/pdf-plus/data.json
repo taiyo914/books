@@ -39,11 +39,11 @@
     },
     {
       "name": "Callout",
-      "template": "> [!{{calloutType}}|{{color}}] {{linkWithDisplay}}\n> {{text}}\n"
+      "template": "> [!{{calloutType}}|{{color}}] {{linkWithDisplay}}\n>\n> {{text}}\n"
     },
     {
       "name": "Quote in callout",
-      "template": "> [!{{calloutType}}|{{color}}] {{linkWithDisplay}}\n> > {{text}}\n> \n> "
+      "template": "> [!{{calloutType}}|{{color}}] {{linkWithDisplay}}\n>\n> > {{text}}\n> "
     }
   ],
   "useAnotherCopyTemplateWhenNoSelection": false,
@@ -80,7 +80,7 @@
     "Yellow": "#ffd000",
     "Red": "#ea5252",
     "Note": "#086ddd",
-    "Important": "#bb61e5"
+    "Important": "#a0a0a0"
   },
   "defaultColor": "",
   "defaultColorPaletteItemIndex": 0,
